@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FAQ jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        .pertanyaan {
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .jawaban {
+            display: none;
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>FAQ</h2>
+
+<div class="faq">
+    <p class="pertanyaan">1. Apa itu HTML?</p>
+    <p class="jawaban">HTML adalah bahasa markup untuk membuat halaman web.</p>
+
+    <p class="pertanyaan">2. Apa itu CSS?</p>
+    <p class="jawaban">CSS mengatur tampilan halaman.</p>
+
+    <p class="pertanyaan">3. Apa itu JavaScript?</p>
+    <p class="jawaban">JavaScript membuat web interaktif.</p>
+
+    <p class="pertanyaan">4. Apa itu jQuery?</p>
+    <p class="jawaban">jQuery adalah library JavaScript.</p>
+
+    <p class="pertanyaan">5. Apa itu DOM?</p>
+    <p class="jawaban">DOM adalah representasi objek dari halaman web.</p>
+</div>
+
+<script>
+$(".pertanyaan").click(function(){
+    $(this).next().toggle();
+});
+
+$(".pertanyaan").hover(
+    function(){ $(this).css("color", "blue"); },
+    function(){ $(this).css("color", "black"); }
+);
+</script>
+
+</body>
+</html>

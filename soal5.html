@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifikasi Interaktif</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1e272e;
+            color: white;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        #notif {
+            width: 300px;
+            padding: 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            margin: auto;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            transform: translateY(-20px);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 6px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 12px 15px;
+            margin: 8px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .success-btn { background: #00a8ff; }
+        .warning-btn { background: #fbc531; }
+        .error-btn   { background: #e84118; }
+
+        button:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<h2>🔔 Notifikasi Interaktif</h2>
+
+<button class="success-btn" onclick="showNotif('success')">Notifikasi Sukses</button>
+<button class="warning-btn" onclick="showNotif('warning')">Notifikasi Peringatan</button>
+<button class="error-btn" onclick="showNotif('error')">Notifikasi Error</button>
+
+<div id="notif">
+    <span class="close-btn" onclick="closeNotif()">×</span>
+    <span id="msg">Ini pesan notifikasi!</span>
+</div>
+
+<script>
+function showNotif(type) {
+
+    let warna, pesan;
+
+    if(type == "success") {
+        warna = "#00a8ff";
+        pesan = "Berhasil! Aksi telah dilakukan.";
+    } else if(type == "warning") {
+        warna = "#fbc531";
+        pesan = "Peringatan! Periksa kembali tindakan Anda.";
+    } else {
+        warna = "#e84118";
+        pesan = "Error! Terjadi kesalahan.";
+    }
+
+    $("#msg").text(pesan);
+    $("#notif").css("background", warna);
+
+    $("#notif")
+        .stop(true, true)
+        .fadeIn(400)
+        .animate({transform: "translateY(0)"}, 1000)
+        .delay(3000)
+        .fadeOut(800);
+}
+
+function closeNotif() {
+    $("#notif").stop(true, true).fadeOut(400);
+}
+</script>
+
+</body>
+</html>

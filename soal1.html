@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biodata Dinamis</title>
+    <style>
+        #biodata {
+            border: 1px solid #333;
+            padding: 20px;
+            width: 250px;
+        }
+        img {
+            width: 120px;
+            height: 120px;
+            border-radius: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Biodata Mahasiswa</h2>
+
+<div id="biodata">
+    <p id="nama">Nama: Shabrina</p>
+    <p id="nim">NIM: 0110125076</p>
+    <p id="prodi">Program Studi: Sistem Informasi</p>
+    <img id="foto" src="https://via.placeholder.com/120">
+</div>
+
+<br>
+
+<button onclick="ubahNama()">Ubah Nama</button>
+<button onclick="ubahProdi()">Ubah Program Studi</button>
+<button onclick="gantiFoto()">Ganti Foto</button>
+<button onclick="sembunyikan()">Sembunyikan Biodata</button>
+<button onclick="tampilkan()">Tampilkan Biodata</button>
+
+<script>
+function ubahNama() {
+    let namaBaru = prompt("Masukkan nama baru:");
+    document.getElementById("nama").innerHTML = "Nama: " + namaBaru;
+}
+
+function ubahProdi() {
+    let prodiBaru = prompt("Masukkan program studi baru:");
+    document.getElementById("prodi").innerHTML = "Program Studi: " + prodiBaru;
+}
+
+function gantiFoto() {
+    let link = prompt("Masukkan link foto:");
+    document.getElementById("foto").setAttribute("src", link);
+}
+
+function sembunyikan() {
+    document.getElementById("biodata").style.display = "none";
+}
+
+function tampilkan() {
+    document.getElementById("biodata").style.display = "block";
+}
+</script>
+
+</body>
+</html>

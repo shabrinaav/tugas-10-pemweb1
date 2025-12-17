@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Slideshow</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        img {
+            width: 260px;
+            height: auto;
+            display: none;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Slideshow Foto</h2>
+
+<img class="slide" src="/mnt/data/7571AED1-2DB6-4A30-B945-37996D76AAB2.jpeg">
+<img class="slide" src="/mnt/data/2345A639-721D-4F16-B84A-C0D4BDCE22C4.jpeg">
+<img class="slide" src="/mnt/data/32DFF44D-7C5B-4949-A033-B300D90D51D5.jpeg">
+
+<br><br>
+
+<button id="prev">Prev</button>
+<button id="next">Next</button>
+
+<script>
+let index = 0;
+$(".slide").eq(index).fadeIn();
+
+$("#next").click(function(){
+    $(".slide").eq(index).fadeOut();
+    index = (index + 1) % $(".slide").length;
+    $(".slide").eq(index).fadeIn();
+});
+
+$("#prev").click(function(){
+    $(".slide").eq(index).fadeOut();
+    index = (index - 1 + $(".slide").length) % $(".slide").length;
+    $(".slide").eq(index).fadeIn();
+});
+</script>
+
+</body>
+</html>

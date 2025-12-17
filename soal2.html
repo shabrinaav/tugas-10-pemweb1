@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+</head>
+<body>
+
+<h2>To-Do List</h2>
+
+<input type="text" id="inputText">
+<button onclick="tambah()">Tambah</button>
+<button onclick="hapusTerakhir()">Hapus Terakhir</button>
+
+<ul id="list"></ul>
+
+<script>
+function tambah() {
+    let teks = document.getElementById("inputText").value;
+    let li = document.createElement("li");
+    li.innerHTML = teks;
+    document.getElementById("list").appendChild(li);
+}
+
+function hapusTerakhir() {
+    let list = document.getElementById("list");
+    if (list.lastChild) {
+        list.removeChild(list.lastChild);
+    }
+}
+</script>
+
+</body>
+</html>
